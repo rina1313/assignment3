@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Announcements List{% endblock %}
+{% block content %}
+    <h1>All Announcements</h1>
+    {% for announcement in announcements %}
+        <div class="announcement-item"> 
+            <h3>
+                <a href="{% url 'announcements:detail' pk=announcement.pk %}">{{ announcement.title }}</a>
+            </h3>
+            <p>{{ announcement.short_description }}...</p>
+            <p><small>Published: {{ announcement.pub_date|date:"M d, Y" }}</small></p>
+        </div>
+    {% empty %}
+        <p>No announcements have been posted yet.</p>
+    {% endfor %}
+{% endblock %}

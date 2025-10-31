@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}{{ announcement.title }}{% endblock %}
+
+{% block content %}
+    <h1>{{ announcement.title }}</h1>
+    <p style="color: #666; font-style: italic;">Published: {{ announcement.pub_date|date:"F j, Y" }}</p>
+
+    {% if announcement.needs_read_more %}
+        <div id="short-content">{{ announcement.short_description|linebreaks }}</div>
+        
+        <div id="full-content" style="display:none;">
+            {{ announcement.full_content|linebreaks }}
+        </div>
+        
+        <button id="read-more-btn">Read more</button>
+    {% else %}
+        <div style="line-height: 1.6; padding-top: 10px;">{{ announcement.full_content|linebreaks }}</div>
+    {% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const btn = document.getElementById('read-more-btn');
+        const shortContent = document.getElementById('short-content');
+        const fullContent = document.getElementById('full-content');
+
+        if (btn) {
+            btn.addEventListener('click', function() {
+                if (fullContent.style.display === 'none') {
+                    fullContent.style.display = 'block';
+                    shortContent.style.display = 'none';
+                    btn.textContent = 'Show less';
+                } else {
+                    fullContent.style.display = 'none';
+                    shortContent.style.display = 'block';
+                    btn.textContent = 'Read more';
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}
