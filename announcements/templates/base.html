@@ -9,10 +9,7 @@
 </head>
 <body>
 
-    <nav>
-        <a href="{% url 'announcements:home' %}">Home (/)</a>
-        <a href="{% url 'announcements:list' %}">Announcements (/announcements/)</a>
-    </nav>
+    {% include 'navbar.html' %}
     
     <div class="content">
         {% block content %}
